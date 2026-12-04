@@ -1,0 +1,340 @@
+{
+  "info": {
+    "_postman_id": "4c462233-5e4c-415d-9519-95465b15c0ea",
+    "name": "Sprint 6 - Urban Grocers",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59063830",
+    "_collection_link": "https://go.postman.co/collection/59063830-4c462233-5e4c-415d-9519-95465b15c0ea?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Setup - Creando usuario",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"firstName\": \"Oscar\",\r\n  \"email\": \"os@example.com\",\r\n  \"phone\": \"+10005553535\",\r\n  \"comment\": \"Buyer number 1\",\r\n  \"address\": \"8042 Lancaster Ave.Hamburg, NY\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/users",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Setup - Creando Paquete de prueba",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"groceryBundleName\": \"Paquete de prueba\",\r\n  \"groceryCollectionId\": 1\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/grocery-bundles",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "grocery-bundles"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Setup - Verificando Paquetes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/db/resources/grocery_bundle_model",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "db",
+            "resources",
+            "grocery_bundle_model"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UG-1-TC-01 Agregar elementos válido - 200",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productsList\": [\r\n    {\r\n      \"productId\": 1,\r\n      \"quantity\": 1\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/grocery-bundles/{{groceryBundleId}}/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "grocery-bundles",
+            "{{groceryBundleId}}",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UG-1-TC-02 Agregar 30 productos - 200",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productsList\": [\r\n    { \"productId\": 1, \"quantity\": 1 },\r\n    { \"productId\": 2, \"quantity\": 1 },\r\n    { \"productId\": 3, \"quantity\": 1 },\r\n    { \"productId\": 4, \"quantity\": 1 },\r\n    { \"productId\": 5, \"quantity\": 1 },\r\n    { \"productId\": 6, \"quantity\": 1 },\r\n    { \"productId\": 7, \"quantity\": 1 },\r\n    { \"productId\": 8, \"quantity\": 1 },\r\n    { \"productId\": 9, \"quantity\": 1 },\r\n    { \"productId\": 10, \"quantity\": 1 },\r\n    { \"productId\": 11, \"quantity\": 1 },\r\n    { \"productId\": 12, \"quantity\": 1 },\r\n    { \"productId\": 13, \"quantity\": 1 },\r\n    { \"productId\": 14, \"quantity\": 1 },\r\n    { \"productId\": 15, \"quantity\": 1 },\r\n    { \"productId\": 16, \"quantity\": 1 },\r\n    { \"productId\": 17, \"quantity\": 1 },\r\n    { \"productId\": 18, \"quantity\": 1 },\r\n    { \"productId\": 19, \"quantity\": 1 },\r\n    { \"productId\": 20, \"quantity\": 1 },\r\n    { \"productId\": 21, \"quantity\": 1 },\r\n    { \"productId\": 22, \"quantity\": 1 },\r\n    { \"productId\": 23, \"quantity\": 1 },\r\n    { \"productId\": 24, \"quantity\": 1 },\r\n    { \"productId\": 25, \"quantity\": 1 },\r\n    { \"productId\": 26, \"quantity\": 1 },\r\n    { \"productId\": 27, \"quantity\": 1 },\r\n    { \"productId\": 28, \"quantity\": 1 },\r\n    { \"productId\": 29, \"quantity\": 1 },\r\n    { \"productId\": 30, \"quantity\": 1 }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/grocery-bundles/{{groceryBundleId}}/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "grocery-bundles",
+            "{{groceryBundleId}}",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UG-1-TC-03 Agregar 31 productos - 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productsList\": [\r\n    { \"productId\": 1, \"quantity\": 1 },\r\n    { \"productId\": 2, \"quantity\": 1 },\r\n    { \"productId\": 3, \"quantity\": 1 },\r\n    { \"productId\": 4, \"quantity\": 1 },\r\n    { \"productId\": 5, \"quantity\": 1 },\r\n    { \"productId\": 6, \"quantity\": 1 },\r\n    { \"productId\": 7, \"quantity\": 1 },\r\n    { \"productId\": 8, \"quantity\": 1 },\r\n    { \"productId\": 9, \"quantity\": 1 },\r\n    { \"productId\": 10, \"quantity\": 1 },\r\n    { \"productId\": 11, \"quantity\": 1 },\r\n    { \"productId\": 12, \"quantity\": 1 },\r\n    { \"productId\": 13, \"quantity\": 1 },\r\n    { \"productId\": 14, \"quantity\": 1 },\r\n    { \"productId\": 15, \"quantity\": 1 },\r\n    { \"productId\": 16, \"quantity\": 1 },\r\n    { \"productId\": 17, \"quantity\": 1 },\r\n    { \"productId\": 18, \"quantity\": 1 },\r\n    { \"productId\": 19, \"quantity\": 1 },\r\n    { \"productId\": 20, \"quantity\": 1 },\r\n    { \"productId\": 21, \"quantity\": 1 },\r\n    { \"productId\": 22, \"quantity\": 1 },\r\n    { \"productId\": 23, \"quantity\": 1 },\r\n    { \"productId\": 24, \"quantity\": 1 },\r\n    { \"productId\": 25, \"quantity\": 1 },\r\n    { \"productId\": 26, \"quantity\": 1 },\r\n    { \"productId\": 27, \"quantity\": 1 },\r\n    { \"productId\": 28, \"quantity\": 1 },\r\n    { \"productId\": 29, \"quantity\": 1 },\r\n    { \"productId\": 30, \"quantity\": 1 },\r\n    { \"productId\": 31, \"quantity\": 1 }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/grocery-bundles/{{groceryBundleId}}/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "grocery-bundles",
+            "{{groceryBundleId}}",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UG-1-TC-04 Agregar un ID de producto que no existe - 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productsList\": [\r\n    {\r\n      \"productId\": 95,\r\n      \"quantity\": 1\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/grocery-bundles/{{groceryBundleId}}/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "grocery-bundles",
+            "{{groceryBundleId}}",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UG-1-TC-05 Agregar producto a un ID que no existe - 404",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productsList\": [\r\n    {\r\n      \"productId\": 1,\r\n      \"quantity\": 1\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/grocery-bundles/90/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "grocery-bundles",
+            "90",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UG-1-TC-06 Enviar solicitud inválida - 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productsList\": \r\n    {\r\n      \"productId\": 1,\r\n      \"quantity\": 1\r\n    }\r\n  \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/grocery-bundles/{{groceryBundleId}}/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "grocery-bundles",
+            "{{groceryBundleId}}",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UG-1-TC-07 Crear un paquete token de usuario lo vincula a ese usuario en la base de datos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"groceryBundleName\": \"Paquete de prueba\",\r\n  \"groceryCollectionId\": 1\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/grocery-bundles",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "grocery-bundles"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
